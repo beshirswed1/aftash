@@ -70,39 +70,48 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* ===== HERO ===== */}
-      <section className="relative flex flex-col items-center justify-center min-h-[55vh] px-4 overflow-hidden">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[350px] bg-emerald-500/6 blur-[130px] rounded-full pointer-events-none" />
+      <section className="relative flex flex-col items-center justify-center min-h-[60vh] px-4 overflow-hidden pt-24 pb-10">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-emerald-500/10 blur-[150px] rounded-full pointer-events-none" />
 
-        <div className="container mx-auto text-center z-10 animate-fade-in max-w-3xl">
+        <div className="container mx-auto text-center z-10 animate-fade-in max-w-4xl pt-8">
           {liveMatches.length > 0 && (
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-red-500/30 bg-red-500/8 text-red-400 mb-6 text-[13px] font-bold animate-fade-in-down">
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-red-500/40 bg-red-500/10 text-red-500 mb-8 text-sm font-black animate-fade-in-down shadow-[0_0_15px_rgba(239,68,68,0.2)]">
               <span className="relative flex h-2 w-2"><span className="animate-ping absolute h-full w-full rounded-full bg-red-400 opacity-75" /><span className="relative rounded-full h-2 w-2 bg-red-500" /></span>
               {liveMatches.length} مباراة مباشرة الآن
             </div>
           )}
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-5 leading-[1.15]">
-            كل ما يخص{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-500">كرة القدم</span>
-            {" "}في مكان واحد
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 leading-[1.2] drop-shadow-xl">
+            كل ما يخص<br className="sm:hidden" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 via-teal-300 to-green-500 relative inline-block mx-2">
+              كرة القدم
+              <div className="absolute -bottom-1 left-0 right-0 h-1 bg-emerald-500/40 blur-[2px] rounded-full" />
+            </span>
+            في مكان واحد
           </h1>
-          <p className="text-base sm:text-lg text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
-            بث مباشر · إحصائيات لحظية · تحليلات · أندية ولاعبون
+          <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md">
+            بث مباشر بجودة عالية · إحصائيات لحظية دقيقة · تحليلات وافية متكاملة لفرقك المفضلة
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/live" className="group flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-emerald-600 to-emerald-500 text-slate-900 font-black rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg animate-glow">
-              <FontAwesomeIcon icon={faTv} />
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
+            <Link href="/live" className="group flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-400 text-slate-900 font-black rounded-2xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)]">
+              <FontAwesomeIcon icon={faTv} className="text-lg" />
               <span>البث المباشر</span>
             </Link>
-            <Link href="/leagues" className="group flex items-center gap-2.5 px-7 py-3.5 bg-slate-800/80 text-white font-bold rounded-xl border border-slate-700 hover:border-emerald-500/40 transition-all duration-300 hover:scale-105 active:scale-95">
-              <FontAwesomeIcon icon={faTrophy} className="text-emerald-400" />
+            <Link href="/leagues" className="group flex items-center gap-2.5 px-8 py-4 bg-slate-800/80 text-white font-bold rounded-2xl border border-slate-700 hover:border-emerald-500/50 hover:bg-slate-800 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg">
+              <FontAwesomeIcon icon={faTrophy} className="text-emerald-400 group-hover:scale-110 transition-transform text-lg" />
               <span>الدوريات</span>
             </Link>
-            <Link href="/stats" className="group flex items-center gap-2.5 px-7 py-3.5 bg-slate-800/80 text-white font-bold rounded-xl border border-slate-700 hover:border-emerald-500/40 transition-all duration-300 hover:scale-105 active:scale-95">
-              <FontAwesomeIcon icon={faChartPie} className="text-emerald-400" />
+            <Link href="/stats" className="group flex items-center gap-2.5 px-8 py-4 bg-slate-800/80 text-white font-bold rounded-2xl border border-slate-700 hover:border-emerald-500/50 hover:bg-slate-800 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg">
+              <FontAwesomeIcon icon={faChartPie} className="text-emerald-400 group-hover:scale-110 transition-transform text-lg" />
               <span>الإحصائيات</span>
             </Link>
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-6 py-3 bg-red-950/40 border border-red-500/50 rounded-2xl backdrop-blur-sm shadow-[0_0_20px_rgba(239,68,68,0.15)] animate-fade-in-up">
+             <span className="text-xs sm:text-sm font-black text-red-500 tracking-wider">
+               ⚠️ ملاحظة هامة: أي واحد مجريطي لا يدخل على الموقع
+             </span>
           </div>
         </div>
       </section>

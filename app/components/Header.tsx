@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFutbol, faTv, faChartColumn, faTrophy, faBars, faXmark, faCircle } from "@fortawesome/free-solid-svg-icons";
+import { faTv, faChartColumn, faTrophy, faBars, faXmark, faCircle } from "@fortawesome/free-solid-svg-icons";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 
@@ -35,24 +36,40 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 overflow-hidden ${
         isScrolled
-          ? "bg-slate-900/90 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.4)] border-b border-slate-800/60 py-2.5"
-          : "bg-gradient-to-b from-slate-900/80 to-transparent py-4"
+          ? "bg-slate-900/95 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-b border-slate-800/80 py-2.5"
+          : "bg-slate-900/90 py-4 shadow-xl"
       }`}
     >
-      <div className="container mx-auto px-4 lg:px-8">
+      {/* Background Logo Image */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.05]" 
+        style={{
+          backgroundImage: "url('/logo.png')",
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "repeat-x"
+        }}
+      />
+      <div className="container mx-auto px-4 lg:px-8 relative z-10">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group relative z-50" aria-label="الصفحة الرئيسية - الافتش">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-900 shadow-[0_0_20px_rgba(16,185,129,0.25)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] group-hover:rotate-[360deg]">
-              <FontAwesomeIcon icon={faFutbol} className="text-lg" />
+          <Link href="/" className="flex items-center gap-3 sm:gap-4 group relative z-50" aria-label="الصفحة الرئيسية - الأفتش">
+            <div className="relative flex items-center justify-center w-14 h-14 rounded-full bg-white shadow-[0_0_20px_rgba(16,185,129,0.25)] transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] overflow-hidden">
+              <Image src="/logo.png" alt="Aftash Logo" width={64} height={64} className="object-cover scale-[1.5]" priority />
             </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-black tracking-wider text-white drop-shadow-sm transition-colors duration-300 group-hover:text-emerald-400 leading-none">
-                الافتش
+            <div className="flex flex-col justify-center">
+              <span 
+                className="text-3xl sm:text-4xl font-black tracking-widest drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] transition-all duration-300 leading-none pb-1"
+                style={{ 
+                  background: "linear-gradient(90deg, #14532d, #166534, #15803d, #16a34a, #22c55e, #10b981, #34d399, #4ade80, #86efac, #bbf7d0)", 
+                  WebkitBackgroundClip: "text", 
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                الأفتش
               </span>
-              <span className="text-[8px] text-slate-500 font-medium tracking-[0.2em]">FOOTBALL HUB</span>
             </div>
           </Link>
 

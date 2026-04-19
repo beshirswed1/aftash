@@ -1,9 +1,9 @@
 "use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFutbol, faFutbolBall, faShieldAlt, faGlobe, faHeart, faArrowRight, faArrowLeft, faMapMarkerAlt, faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { faTwitter, faInstagram, faTelegram } from "@fortawesome/free-brands-svg-icons";
+import { faShieldAlt, faGlobe, faHeart, faArrowRight, faArrowLeft, faMapMarkerAlt, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
+import Image from "next/image";
 
 const FOOTER_LINKS = [
   { name: "البث المباشر", href: "/live" },
@@ -19,8 +19,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="text-center sm:text-right">
             <Link href="/" className="flex items-center gap-2 justify-center sm:justify-start group mb-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-900">
-                <FontAwesomeIcon icon={faFutbol} className="text-sm" />
+              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5">
+                <Image src="/logo.png" alt="Aftash Logo" width={36} height={36} className="object-contain" />
               </div>
               <span className="text-lg font-black text-white group-hover:text-emerald-400 transition-colors">الافتش</span>
             </Link>
